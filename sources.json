@@ -1,0 +1,223 @@
+{
+  "titulo": "Boletín Diario — Vacantes y Oposiciones de Música (590-016)",
+  "especialidad": "Música — Cuerpo de Profesores de Enseñanza Secundaria (590-016 / 0590016)",
+  "timezone": "Europe/Madrid",
+  "target_hour_madrid": 12,
+  "perfil_usuario": {
+    "situacion_actual": "Trabajando a 2/3 en Madrid (lista ordinaria prorrogada 2026-2027, orden 447)",
+    "criterio_busqueda": "Vacante o sustitución a jornada completa hasta final de curso, o sustitución a jornada completa «sin determinar» cuya duración larga se pueda confirmar por teléfono; además de llamamientos urgentes, listas abiertas, nuevas bolsas extraordinarias y convocatorias/inscripciones de oposiciones de Música Secundaria (590-016).",
+    "ceuta_orden_extraordinaria": 17,
+    "ceuta_convocatoria_extraordinaria": "2605",
+    "asturias_orden_bolsa": 208,
+    "asturias_orden_extraordinaria": 41,
+    "cyl_nota_anexo_vi": "5,00 (Anexo VI lista extraordinaria dinámica 26/27)",
+    "cyl_telefono_consulta": "983 327 850"
+  },
+  "portales_grupo1": [
+    {
+      "id": "andalucia",
+      "territorio": "Andalucía",
+      "plataforma": "SIPRI",
+      "url_info": "https://sipri.juntadeandalucia.es/sipri/inicio/",
+      "url_plazas": "https://sipri.juntadeandalucia.es/sipri/plazas/plaza",
+      "url_solicitud": "https://sipri.juntadeandalucia.es/sipri/inicio/",
+      "nota": "Convocatorias martes/jueves habitualmente; revisar plazas 00590016 (Música) a jornada completa."
+    },
+    {
+      "id": "madrid",
+      "territorio": "Madrid",
+      "plataforma": "PADI / Interinos 26-27",
+      "url_info": "https://www.comunidad.madrid/educacion/profesorado-interino-2026-2027",
+      "url_extra": "https://www.comunidad.madrid/servicios/educacion/listas-extraordinarias-permanentemente-abiertas-profesores-interinos",
+      "url_solicitud": "https://gestiona.comunidad.madrid/padi/",
+      "nota": "Actualmente a 2/3 (orden 447). El detalle de ofertas ordinarias en PADI requiere acceso privado."
+    },
+    {
+      "id": "ceuta",
+      "territorio": "Ceuta",
+      "plataforma": "Ministerio + Bolsa en tiempo real",
+      "url_info": "https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/ceuta/recursos-humanos/interinos/interinos-2026-2027.html",
+      "url_vigentes": "https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/ceuta/recursos-humanos/interinos/convocatorias-vigentes.html",
+      "url_tiempo_real": "https://www.educacion.gob.es/interinosmel/ceuta/",
+      "url_solicitud": "https://www.educacion.gob.es/interinosmel/ceuta/",
+      "nota": "Puesto 17 en extraordinaria 2605. La Dirección Provincial llama por teléfono (o correo si no localiza)."
+    },
+    {
+      "id": "cyl",
+      "territorio": "Castilla y León",
+      "plataforma": "Educacyl — Lista Dinámica 26/27",
+      "url_info": "https://www.educa.jcyl.es/profesorado/es/interinos/interinos-listas-dinamicas/interinos-listas-dinamicas-curso-26-27",
+      "url_general": "https://www.educa.jcyl.es/profesorado/es/interinos",
+      "url_solicitud": "https://www.educa.jcyl.es/profesorado/es/interinos/interinos-listas-dinamicas/interinos-listas-dinamicas-curso-26-27",
+      "nota": "Incluido en Anexo VI (nota 5,00). Ofertas dinámicas por teléfono/correo (consulta orden: 983 327 850)."
+    },
+    {
+      "id": "larioja",
+      "territorio": "La Rioja",
+      "plataforma": "Llamamientos de sustituciones",
+      "url_info": "https://www.larioja.org/edu-recursos-humanos/es/llamamientos-sustituciones-142d12/llamamiento",
+      "url_extra": "https://www.larioja.org/edu-recursos-humanos/es/bolsas-trabajo-interinos/convocatorias-extraordinarias-curso-2026-2027",
+      "url_solicitud": "https://www.larioja.org/edu-recursos-humanos/es/llamamientos-sustituciones-142d12/llamamiento",
+      "nota": "Admitido definitivo en extraordinaria (pendiente baremo). Ventana habitual de solicitud: 12:00 a 13:59."
+    },
+    {
+      "id": "asturias",
+      "territorio": "Asturias",
+      "plataforma": "Educastur — Convocatoria semanal",
+      "url_info": "https://www.educastur.es/profesorado/funcion-publica-interina/convocatoria-adjudicacion",
+      "url_vacantes": "https://www.educastur.es/relacion-de-vacantes-de-secundaria",
+      "url_solicitud": "https://www38.asturias.es/SEeducacionInterinos",
+      "nota": "Orden 208 en bolsa (41/145 en extraordinaria). Peticiones con PIN en la aplicación autonómica."
+    }
+  ],
+  "portales_grupo2": [
+    {
+      "id": "clm",
+      "territorio": "Castilla-La Mancha",
+      "plataforma": "Oferta pública telemática",
+      "url_info": "https://educacion.castillalamancha.es/profesorado/bolsas-de-trabajo/oferta-telematica",
+      "url_solicitud": "https://educacion.castillalamancha.es/profesorado/bolsas-de-trabajo/oferta-telematica",
+      "nota": "Admite aspirantes externos en los llamamientos públicos telemáticos de Enseñanzas Medias."
+    },
+    {
+      "id": "murcia",
+      "territorio": "Región de Murcia",
+      "plataforma": "Listas abiertas (Proc. 141)",
+      "url_info": "https://sede.carm.es/web/pagina?IDCONTENIDO=141&IDTIPO=240&RASTRO=c$m40288",
+      "url_solicitud": "https://sede.carm.es/web/pagina?IDCONTENIDO=141&IDTIPO=240&RASTRO=c$m40288",
+      "nota": "Fuera de bolsa ordinaria. Revisar apertura de listas abiertas (Proc. 141) en Música / Música-Inglés."
+    },
+    {
+      "id": "melilla",
+      "territorio": "Melilla",
+      "plataforma": "Ministerio — Interinos 26/27",
+      "url_info": "https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/melilla/portada/recursos-humanos/interinos.html",
+      "url_vacantes": "https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/melilla/portada/recursos-humanos/interinos/adjudicacion-vacantes-26-27.html",
+      "url_solicitud": "https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/melilla/portada/recursos-humanos/interinos.html",
+      "nota": "Fuera de bolsa en Melilla; vigilar nuevas bolsas extraordinarias o llamamientos urgentes."
+    },
+    {
+      "id": "aragon",
+      "territorio": "Aragón",
+      "plataforma": "Oferta semanal extraordinaria (PADDOC)",
+      "url_info": "https://educa.aragon.es/-/oferta-semanal-sec",
+      "url_solicitud": "https://paddoc.aragon.es/",
+      "nota": "Las vacantes extraordinarias admiten externos sin estar en listas si cumplen requisitos."
+    },
+    {
+      "id": "extremadura",
+      "territorio": "Extremadura",
+      "plataforma": "Profex — Llamamientos urgentes",
+      "url_info": "https://profex.educarex.es/personal-interino/llamamientos-urgentes",
+      "url_solicitud": "https://pdocente.educarex.es/convocatoria/llamamientos/index.php#tabs-4",
+      "nota": "Fuera de bolsa ordinaria. Plazos muy cortos en llamamientos urgentes con código 590 016."
+    }
+  ],
+  "rss_bolsas_y_oposiciones": [
+    {
+      "name": "Google News — Oposiciones Música Secundaria 2027",
+      "category": "oposiciones",
+      "url": "https://news.google.com/rss/search?q=(%22oposiciones%22+AND+(%22m%C3%BAsica%22+OR+%22secundaria%22)+AND+(%22inscripci%C3%B3n%22+OR+%22plazo%22+OR+%22convocatoria%22+OR+%222027%22)+AND+docente)&hl=es&gl=ES&ceid=ES:es",
+      "require_education": true
+    },
+    {
+      "name": "Google News — Oposiciones Secundaria Plazo Abierto",
+      "category": "oposiciones",
+      "url": "https://news.google.com/rss/search?q=%22oposiciones+de+secundaria%22+(%22plazo+de+inscripci%C3%B3n%22+OR+%22convocatoria%22+OR+%222027%22+OR+%22m%C3%BAsica%22)&hl=es&gl=ES&ceid=ES:es",
+      "require_education": true
+    },
+    {
+      "name": "Google News — Bolsas Extraordinarias Música Secundaria",
+      "category": "bolsas_extraordinarias",
+      "url": "https://news.google.com/rss/search?q=(%22bolsa+extraordinaria%22+OR+%22bolsas+extraordinarias%22+OR+%22listas+abiertas%22+OR+%22llamamiento+urgente%22)+(%22m%C3%BAsica%22+OR+%22590016%22+OR+%22590-016%22)+secundaria&hl=es&gl=ES&ceid=ES:es",
+      "require_education": true
+    },
+    {
+      "name": "Google News — Bolsas Interinos Secundaria Abiertas España",
+      "category": "bolsas_extraordinarias",
+      "url": "https://news.google.com/rss/search?q=(%22bolsa+extraordinaria%22+OR+%22bolsas+de+interinos%22+OR+%22lista+extraordinaria%22)+(secundaria+OR+docente)+(plazo+OR+abierta+OR+convocatoria)&hl=es&gl=ES&ceid=ES:es",
+      "require_education": true
+    },
+    {
+      "name": "BuscaUnMúsico (Oposiciones y Bolsas de Música)",
+      "category": "oposiciones",
+      "url": "https://buscaunmusico.com/feed/",
+      "require_education": true
+    },
+    {
+      "name": "Campus Educación (Oposiciones Docentes España)",
+      "category": "oposiciones",
+      "url": "https://www.campuseducacion.com/blog/feed/",
+      "require_education": true
+    },
+    {
+      "name": "USTEA Enseñanza (Andalucía / SIPRI / Oposiciones)",
+      "category": "oposiciones",
+      "url": "https://ustea.org/feed/",
+      "require_education": true
+    },
+    {
+      "name": "STE-CLM (Castilla-La Mancha / Bolsas y Oposiciones)",
+      "category": "oposiciones",
+      "url": "https://ste-clm.com/feed/",
+      "require_education": true
+    },
+    {
+      "name": "UGT Enseñanza Castilla y León",
+      "category": "oposiciones",
+      "url": "https://educacioncyl.ugt-sp.es/feed/",
+      "require_education": true
+    },
+    {
+      "name": "STECyL-i (Castilla y León / Interinos y Oposiciones)",
+      "category": "oposiciones",
+      "url": "https://stecyl.net/feed/",
+      "require_education": true
+    }
+  ],
+  "imap_remitentes_y_claves": {
+    "dominios_educativos": [
+      "juntadeandalucia.es",
+      "sipri",
+      "comunidad.madrid",
+      "educa.madrid.org",
+      "educacion.gob.es",
+      "educacionfpydeportes.gob.es",
+      "educa.jcyl.es",
+      "jcyl.es",
+      "larioja.org",
+      "asturias.org",
+      "educastur.org",
+      "educastur.es",
+      "castillalamancha.es",
+      "jccm.es",
+      "carm.es",
+      "murciaeduca.es",
+      "aragon.es",
+      "educarex.es",
+      "juntaex.es",
+      "gva.es"
+    ],
+    "palabras_clave_asunto": [
+      "sipri",
+      "padi",
+      "llamamiento",
+      "sustitucion",
+      "sustitución",
+      "vacante",
+      "interin",
+      "adjudicacion",
+      "adjudicación",
+      "bolsa",
+      "lista dinamica",
+      "lista dinámica",
+      "590016",
+      "590-016",
+      "590 016",
+      "oposicion",
+      "oposición",
+      "profex",
+      "paddoc"
+    ]
+  }
+}

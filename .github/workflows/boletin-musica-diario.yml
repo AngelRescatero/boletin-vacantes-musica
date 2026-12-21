@@ -1,0 +1,61 @@
+name: Boletín Diario — Vacantes y Oposiciones Música (590-016)
+
+on:
+  schedule:
+    # 10:00 UTC = 12:00 Madrid en horario de verano (CEST)
+    - cron: '0 10 * * *'
+    # 11:00 UTC = 12:00 Madrid en horario de invierno (CET)
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+    inputs:
+      force_send:
+        description: 'Enviar ahora aunque no sean las 12:00 o ya se haya enviado hoy'
+        required: false
+        default: true
+        type: boolean
+      days:
+        description: 'Ventana en días para noticias de oposiciones y bolsas (por defecto 10)'
+        required: false
+        default: '10'
+        type: string
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  enviar-boletin-musica:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar seguimiento diario de Música (590-016)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_SEND: ${{ github.event_name == 'workflow_dispatch' && inputs.force_send || 'false' }}
+          LOOKBACK_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.days || '10' }}
+        run: python boletin_musica.py
+
+      - name: Guardar estado de seguimiento
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet state/seen_items.json; then
+            git add state/seen_items.json
+            git commit -m "chore: actualizar estado de seguimiento diario"
+            git push
+          fi
