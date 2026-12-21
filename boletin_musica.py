@@ -1719,8 +1719,8 @@ def generate_briefing_with_ai(
             from google.genai import types
 
             client = genai.Client(api_key=api_key)
-            # 1) Intento con Google Search Grounding (ideal para confirmar oposiciones 2027 abiertas hoy)
-            for model_name in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite"):
+            # 1) Intento con Google Search Grounding (si la cuenta dispone de cuota)
+            for model_name in ("gemini-3.5-flash-lite", "gemini-3.8-flash"):
                 try:
                     print(f"[INFO] Probando {model_name} + Google Search Grounding...")
                     resp = client.models.generate_content(
@@ -1738,8 +1738,8 @@ def generate_briefing_with_ai(
                 except Exception as exc:
                     print(f"[WARN] {model_name} con grounding no disponible: {exc}", file=sys.stderr)
 
-            # 2) Intento sin grounding sobre nuestros datos en vivo
-            for model_name in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemma-3-27b-it"):
+            # 2) Intento sin grounding sobre nuestros datos en vivo (capa gratuita)
+            for model_name in ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemma-3-27b-it"):
                 try:
                     print(f"[INFO] Probando {model_name} sin grounding...")
                     resp = client.models.generate_content(
