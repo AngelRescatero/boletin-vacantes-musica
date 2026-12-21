@@ -200,6 +200,7 @@ def fetch_bytes(
     if prefer_curl:
         cmd = [
             "curl",
+            "-4",
             "-sL",
             "--max-time",
             str(timeout),
@@ -937,7 +938,7 @@ def check_asturias(madrid_now: datetime) -> dict[str, Any]:
         "detalles": [],
     }
     try:
-        raw_c = fetch_text(url_conv)
+        raw_c = fetch_text(url_conv, timeout=25)
         links = extract_links(raw_c, url_conv)
         oferta_pdf = ""
         oferta_date = ""
@@ -954,7 +955,7 @@ def check_asturias(madrid_now: datetime) -> dict[str, Any]:
                 if m_d and m_d.group(1) >= "2026-08-01":
                     adj_date = m_d.group(1)
 
-        raw_v = fetch_text(url_vac)
+        raw_v = fetch_text(url_vac, timeout=25)
         has_musica_opt = bool(re.search(r'value=["\']0590\s+016["\']|0590-MUSICA', raw_v, re.I))
         m_vdate = re.search(r"\b(\d{2}/\d{2}/202\d)\b", strip_html(raw_v))
         vac_date_str = m_vdate.group(1) if m_vdate else ""
@@ -990,8 +991,8 @@ def check_asturias(madrid_now: datetime) -> dict[str, Any]:
             )
         result["detalles"].append("Tu referencia en Asturias: orden 208 en bolsa (41/145 en extraordinaria). Peticiones con PIN.")
     except Exception as exc:
-        result["estado_corto"] = "Error de conexión (revisar Educastur)"
-        result["detalles"].append(f"No se pudo consultar Educastur: {str(exc)[:120]}")
+        result["estado_corto"] = "Sin respuesta desde la nube (revisar enlace directo)"
+        result["detalles"].append(f"Educastur no respondió al servidor en la nube: {str(exc)[:100]}")
     return result
 
 
@@ -1136,7 +1137,7 @@ def check_melilla() -> dict[str, Any]:
         raw_i = fetch_text(url_int)
         raw_v = ""
         try:
-            raw_v = fetch_text(url_vac)
+            raw_v = fetch_text(url_vac, timeout=25)
         except Exception:
             pass
         links = extract_links(raw_i + "\n" + raw_v, url_int)
@@ -1545,9 +1546,33 @@ def build_ai_prompt(
 ) -> str:
     fecha_hoy = format_spanish_date(madrid_now)
     perfil = json.dumps(sources.get("perfil_usuario", {}), ensure_ascii=False, indent=2)
-    portales_json = json.dumps(portal_results, ensure_ascii=False, indent=2)
+    # Compactamos los datos para mantenernos muy por debajo del límite de tokens de GitHub Models / Gemini
+    compact_portales = [
+        {
+            "territorio": p.get("territorio"),
+            "grupo": p.get("grupo"),
+            "alerta": p.get("alerta"),
+            "estado": p.get("estado_corto"),
+            "detalles": p.get("detalles", [])[:3],
+            "plazas_musica": p.get("plazas_musica", [])[:10],
+            "url": p.get("url_solicitud") or p.get("url_info"),
+        }
+        for p in portal_results
+    ]
+    compact_rss = [
+        {
+            "title": it.get("title", "")[:160],
+            "category": it.get("category"),
+            "source": it.get("source"),
+            "published": it.get("published_iso"),
+            "summary": (it.get("article_text") or it.get("summary") or "")[:420],
+            "url": it.get("url"),
+        }
+        for it in rss_items[:14]
+    ]
+    portales_json = json.dumps(compact_portales, ensure_ascii=False, indent=2)
     gmail_json = json.dumps(gmail_result, ensure_ascii=False, indent=2)
-    rss_json = json.dumps(rss_items[:22], ensure_ascii=False, indent=2)
+    rss_json = json.dumps(compact_rss, ensure_ascii=False, indent=2)
 
     instruccion_busqueda = (
         "2. Usa la herramienta de **Búsqueda de Google (Google Search)** para verificar HOY si en alguna comunidad "
@@ -1658,12 +1683,19 @@ def call_github_models(prompt: str) -> dict[str, Any] | None:
                 method="POST",
             )
             with urllib.request.urlopen(req, context=ctx, timeout=60) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+                raw_resp = resp.read().decode("utf-8", "ignore")
+            if not raw_resp.strip():
+                print(f"[WARN] GitHub Models ({model_id}) devolvió respuesta vacía.", file=sys.stderr)
+                continue
+            data = json.loads(raw_resp)
             content = data["choices"][0]["message"]["content"]
             cleaned = validate_ai_payload(extract_json_block(content))
             if cleaned:
                 print(f"[OK] Parte redactado con GitHub Models ({model_id}).")
                 return cleaned
+        except urllib.error.HTTPError as exc:
+            body_err = exc.read().decode("utf-8", "ignore")[:220]
+            print(f"[WARN] HTTP {exc.code} con GitHub Models ({model_id}): {body_err}", file=sys.stderr)
         except Exception as exc:
             print(f"[WARN] Fallo con GitHub Models ({model_id}): {exc}", file=sys.stderr)
     return None
